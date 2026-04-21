@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 namespace APBD_5.Controllers;
 
 [ApiController]
-[Route("api/rooms")]
-public class RoomController(IRoomService roomService) : ControllerBase
+[Route("api/[controller]")]
+public class RoomsController(IRoomService roomService) : ControllerBase
 {
     private readonly IRoomService _roomService = roomService;
 
