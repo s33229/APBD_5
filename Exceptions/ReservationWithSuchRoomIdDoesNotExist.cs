@@ -1,3 +1,3 @@
 namespace APBD_5.Exceptions;
 
-class ReservationWithSuchRoomIdDoesNotExist() : Exception("ReservationWithSuchRoomIdDoesNotExist");
+public class ReservationWithSuchRoomIdDoesNotExist() : Exception("ReservationWithSuchRoomIdDoesNotExist");

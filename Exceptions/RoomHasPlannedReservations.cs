@@ -1,3 +1,3 @@
 namespace APBD_5.Exceptions;
 
-class RoomHasPlannedReservations() : Exception("RoomHasPlannedReservations");
+public class RoomHasPlannedReservations() : Exception("RoomHasPlannedReservations");
