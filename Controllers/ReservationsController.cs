@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace APBD_5.Controllers;
 
 [ApiController]
-[Route("api/reservations")]
+[Route("api/[controller]")]
 public class ReservationsController(IReservationService reservationService) : ControllerBase
 {
     private readonly IReservationService _reservationService = reservationService;
@@ -50,18 +50,34 @@ public class ReservationsController(IReservationService reservationService) : Co
             _reservationService.UpdateReservation(id, reservation);
             return Ok(reservation);
         }
+        catch (RoomWithThisIdDoesntExist)
+        {
+            return BadRequest("Room with such id does not exist");
+        }
+        catch (RoomCurrentlyInactive)
+        {
+            return BadRequest("Room is not active");
+        }
+        catch (ReservationWithThisIdAlreadyExists)
+        {
+            return Conflict("Reservation with this id alredy exists");
+        }
         catch (ReservationWithThisIdDoesNotExist)
         {
-            return NotFound("Reservation with this id does not exist");
+            return Conflict("Reservation with this id does not exists");
         }
-        catch (Exception)
+        catch (ReservationsOverlapping)
         {
-            return Problem("Something went wrong");
+            return Conflict("New reservation is overlapping with another reservation");
+        }
+        catch (Exception e)
+        {
+            return Problem("Something went wrong " + e.Message);
         }
     }
 
     [HttpPost]
-    public IActionResult AddNewRoom([FromBody] Reservation reservation)
+    public IActionResult AddNewReservation([FromBody] Reservation reservation)
     {
         try
         {
