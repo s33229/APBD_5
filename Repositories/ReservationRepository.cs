@@ -46,16 +46,6 @@ public class ReservationRepository : IReservationRepository
         }
     }
 
-    public IEnumerable<Reservation> GetReservationsByRoomId(int roomId)
-    {
-
-        IEnumerable<Reservation> reservations = _reservations.Where(e => e.RoomId == roomId);
-
-        if (!reservations.Any()) throw new ReservationWithSuchRoomIdDoesNotExist();
-
-        return reservations;
-    }
-
     public void RemoveReservationById(int id)
     {
         int numOfElements = _reservations.RemoveAll(e => e.Id == id);
@@ -84,9 +74,9 @@ public class ReservationRepository : IReservationRepository
             throw new ReservationWithThisIdAlreadyExists();
         }
 
-        if (reservation.Id == 0)
+        if (!reservation.Id.HasValue)
         {
-            int nextId = _reservations.Max(e => e.Id) + 1;
+            int nextId = _reservations.Max(e => e.Id.GetValueOrDefault(0)) + 1;
             reservation.Id = nextId;
         }
 

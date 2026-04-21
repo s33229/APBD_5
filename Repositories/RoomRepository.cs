@@ -25,9 +25,9 @@ public class RoomRepository : IRoomRepository
             throw new RoomWithThisIdAlreadyExists();
         }
 
-        if (room.Id == 0)
+        if (!room.Id.HasValue)
         {
-            int nextId = _rooms.Max(e => e.Id) + 1;
+            int nextId = _rooms.Max(e => e.Id.GetValueOrDefault(0)) + 1;
             room.Id = nextId;
         }
 
