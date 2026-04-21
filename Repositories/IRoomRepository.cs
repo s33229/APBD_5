@@ -6,8 +6,6 @@ public interface IRoomRepository
 {
     IEnumerable<Room> GetAll();
     Room GetById(int id);
-    IEnumerable<Room> GetActiveRooms();
-
     void AddRoom(Room room);
     public IEnumerable<Room> GetByBuildingCode(string buildingCode);
     void RemoveRoomById(int id);

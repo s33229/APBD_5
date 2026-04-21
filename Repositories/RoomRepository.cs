@@ -34,11 +34,6 @@ public class RoomRepository : IRoomRepository
         _rooms.Add(room);
     }
 
-    public IEnumerable<Room> GetActiveRooms()
-    {
-        return _rooms.Where(e => e.IsActive == true);
-    }
-
     public IEnumerable<Room> GetAll()
     {
         return _rooms.ToList();
