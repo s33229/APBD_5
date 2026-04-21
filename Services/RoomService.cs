@@ -48,7 +48,6 @@ public class RoomService(IRoomRepository roomRepository, IReservationRepository 
 
     public void AddRoom(Room room)
     {
-        room.Id = 0;
         _roomRepository.AddRoom(room);
     }
 

@@ -13,8 +13,6 @@ public class ReservationService(IReservationRepository reservationRepository, IR
 
     public void AddReservation(Reservation reservation)
     {
-        reservation.Id = 0;
-
         Room room = _roomRepository.GetById(reservation.RoomId);
 
         if (!room.IsActive) throw new RoomCurrentlyInactive();
@@ -67,6 +65,24 @@ public class ReservationService(IReservationRepository reservationRepository, IR
 
     public void UpdateReservation(int id, Reservation reservation)
     {
+        reservation.Id = id;
+
+        Room room = _roomRepository.GetById(reservation.RoomId);
+
+        if (!room.IsActive) throw new RoomCurrentlyInactive();
+
+        if (_reservationRepository.GetAll().Any(
+                r => r.Id != reservation.Id &&
+                r.RoomId == room.Id &&
+                r.Date == reservation.Date &&
+                r.Status != ReservationStatus.CANCELLED &&
+                reservation.StartTime < r.EndTime &&
+                reservation.EndTime > r.StartTime))
+        {
+            throw new ReservationsOverlapping();
+        }
+
+
         _reservationRepository.UpdateReservation(id, reservation);
     }
 }
